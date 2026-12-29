@@ -1,5 +1,7 @@
 // Pure game rules: no DOM, no network. Tested by test.mjs.
 export const key = s => String(s ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+// Tidy a typed name: "grandma sue" -> "Grandma Sue". Other capitals (DJ, McKay) stay as typed.
+export const tidy = s => String(s ?? '').trim().replace(/\s+/g, ' ').replace(/(^|[ -])(\p{Ll})/gu, (_, a, b) => a + b.toUpperCase());
 export const points = (bid, made) => made ? (bid === 0 ? 5 : 10 + bid) : 0;
 
 // 1..top, then top..1 (the top hand is played twice)

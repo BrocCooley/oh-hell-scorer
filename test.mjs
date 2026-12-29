@@ -69,3 +69,7 @@ test('ties share first; stats merge by name', () => {
   assert.equal(s.length, 2); assert.ok(s.every(x => x.wins === 2 && x.games === 2));
   assert.equal(G.csv([a]).split('\r\n').length, 3);
 });
+test('names are capitalized', () => {
+  assert.deepEqual(['ryan', '  grandma   sue ', 'mary-jane', 'DJ', 'McKay', 'élise', 'mike b', ''].map(G.tidy),
+    ['Ryan', 'Grandma Sue', 'Mary-Jane', 'DJ', 'McKay', 'Élise', 'Mike B', '']);
+});

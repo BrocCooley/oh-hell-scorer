@@ -206,7 +206,7 @@ const badName = (name, list) => !name ? 'Type a name first.' : list.some(x => G.
 const order = () => modal?.t === 'seats' ? game().seats : S.draft.names;
 const orderDone = () => { if (modal?.t === 'seats') keep(game()); else D.persist(); draw(); };
 function addDraft(name) {
-  const d = S.draft; name = name.trim().replace(/\s+/g, ' ');
+  const d = S.draft; name = G.tidy(name);
   setErr = badName(name, d.names);
   if (setErr) return false;
   d.names.push(name); d.dealer ??= name; D.persist(); return true;
@@ -310,13 +310,13 @@ const FORM = {
   },
   addform: () => { const i = $('#pname'); if (addDraft(i.value)) i.value = ''; draw(); $('#pname')?.focus(); },
   lateform: () => {
-    const i = $('#lname'), name = i.value.trim().replace(/\s+/g, ' '), g = game();
+    const i = $('#lname'), name = G.tidy(i.value), g = game();
     modal.err = badName(name, g.players.map(p => p.name));
     if (modal.err) return draw();
     i.value = ''; change(g => G.join(g, name));
   },
   renform: async () => {
-    const n = $('#rname').value.trim().replace(/\s+/g, ' ');
+    const n = G.tidy($('#rname').value);
     try { const r = await D.rename(modal.k, n); if (r.error) modal.err = ERR[r.error] ?? 'That didn’t work.'; else { modal = null; toast('Renamed.'); } } catch { modal.err = ERR.offline; }
     draw();
   },
